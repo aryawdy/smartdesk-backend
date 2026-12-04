@@ -1,23 +1,22 @@
 # Portainer CE "Repository" stack (Git + polling). Also valid for podman-compose.
 #
-# CI/CD flow: push to git -> Portainer polls every ~3 min (GitOps updates) ->
-# detects a new commit -> redeploys -> `build:` rebuilds the image on the
-# homelab (golang:1.26-bookworm) -> container is recreated.
+# CI/CD flow: push to main -> GitHub Actions tests, builds and pushes
+# ghcr.io/<owner>/<repo>:latest -> Portainer polls (~3 min) -> pulls the new
+# image and recreates the container.
 #
-# Set these under "Environment variables" in Portainer (never commit them):
-#   DATABASE_URL, JWT_SECRET, and optionally the ones with defaults below.
+# Set under "Environment variables" in Portainer (never commit them):
+#   IMAGE         e.g. ghcr.io/youruser/smartdesk-backend:latest
+#                 (pin a ":<short-sha>" tag to roll back)
+#   DATABASE_URL, JWT_SECRET
 # The database is external (your own Postgres), so no db service here.
+# If the GHCR package is private, add a registry in Portainer
+# (Registries -> Custom/GitHub) with a read:packages token.
 name: smartdesk
 
 services:
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    # Built locally on the homelab; `pull_policy: build` stops compose from
-    # trying to pull "smartdesk-api" from a registry.
-    image: smartdesk-api:latest
-    pull_policy: build
+    image: ${IMAGE:?set IMAGE (ghcr.io/<owner>/<repo>:latest) in Portainer}
+    pull_policy: always
     container_name: smartdesk-api
     restart: unless-stopped
     ports:

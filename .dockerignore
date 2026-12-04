@@ -5,3 +5,4 @@ bin
 *.md
 docker-compose.yml
 compose.portainer.yml
+.github
