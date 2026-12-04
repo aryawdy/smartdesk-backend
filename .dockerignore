@@ -1,0 +1,7 @@
+.git
+.env
+data
+bin
+*.md
+docker-compose.yml
+compose.portainer.yml

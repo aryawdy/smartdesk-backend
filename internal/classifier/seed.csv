@@ -1,0 +1,37 @@
+text,priority
+Server database produksi mati total semua pengguna tidak bisa akses,urgent
+Seluruh jaringan kantor pusat down tidak ada koneksi sama sekali,urgent
+Server ERP SAP tidak dapat diakses seluruh operasional gudang berhenti,urgent
+Payment gateway gagal semua transaksi pelanggan tidak bisa bayar,urgent
+Terdeteksi ransomware file server terenkripsi dan tidak bisa dibuka,urgent
+Aplikasi utama crash total semua cabang tidak dapat bekerja,urgent
+Data center listrik padam server mati mendadak,urgent
+Production database is down and all users are locked out,urgent
+Entire office network outage nobody can connect,urgent
+Security breach detected unauthorized access to customer data,urgent
+Email server down seluruh perusahaan tidak bisa kirim terima email,urgent
+Website perusahaan tidak bisa diakses sistem order online mati,urgent
+Koneksi VPN kantor cabang putus berulang kali sejak update firmware,high
+Email bisnis tidak bisa kirim lampiran dan sering gagal,high
+Aplikasi keuangan sering error dan lambat satu divisi terganggu,high
+Laptop manager tidak bisa booting dan butuh segera untuk presentasi,high
+Beberapa pengguna tidak bisa login ke sistem internal,high
+VPN keeps disconnecting for the whole branch team,high
+Shared drive very slow for the finance department,high
+Printer jaringan divisi finance offline tidak bisa cetak invoice,medium
+Permintaan lisensi software baru untuk satu karyawan,medium
+Laptop berjalan lambat dan sering hang,medium
+Wifi di lantai tiga sinyal lemah kadang putus,medium
+Aplikasi office tidak bisa update dan menampilkan error,medium
+Monitor berkedip dan layar kadang mati sendiri,medium
+Printer is offline and cannot print documents,medium
+Need a software license for one new employee,medium
+Lupa password akun email minta reset,low
+Permintaan mouse dan keyboard baru,low
+Tanya cara memakai fitur baru di aplikasi,low
+Minta bantuan install aplikasi tambahan di laptop,low
+Ubah tampilan wallpaper dan pengaturan desktop,low
+Request a new monitor stand for my desk,low
+How do I change my profile picture and signature,low
+Permintaan penambahan akun untuk karyawan magang,low
+Minta ganti nama tampilan pada akun email,low
