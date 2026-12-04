@@ -3,8 +3,7 @@
 Go + PostgreSQL REST API for the SmartDesk mobile app (CRM ticketing helpdesk):
 customers report issues, a Multinomial Naive Bayes model predicts the priority,
 SLA deadlines and technician routing follow, and supervisors handle escalations
-and low-confidence predictions. Based on the Flutter prototype and the CIE511
-design document (sections 3.4-3.8).
+and low-confidence predictions. 
 
 ## Run
 
@@ -71,19 +70,29 @@ Allowed transitions and roles are in `internal/ticket/statemachine.go`.
 - **Not included**: admin/master-data/model-activation endpoints (web portal per the paper), email
   delivery, rate limiting and TLS termination (put an API gateway such as Nginx in front).
 
-## Deploy with Portainer CE (Git polling, ~3 min)
+## CI/CD: GitHub Actions + Portainer CE
 
-`compose.portainer.yml` is the stack file; `Dockerfile` builds with
-`docker.io/library/golang:1.26-bookworm` and runs on `debian:bookworm-slim` as a non-root user.
-Your database is external, so no Postgres service is included.
+`.github/workflows/ci.yml`:
+- every push and PR: `gofmt` check, `go vet`, and all tests, including the integration test against
+  a throwaway Postgres service container (never your homelab database);
+- push to `main` only, after tests pass: builds the `Dockerfile` (golang:1.26-bookworm →
+  debian:bookworm-slim, non-root) and pushes `ghcr.io/<owner>/<repo>` tagged `latest` and the short
+  commit SHA. It uses the built-in `GITHUB_TOKEN`; no secrets to create.
 
-1. Portainer → Stacks → Add stack → **Repository**. Set the repo URL, branch, and compose path
-   `compose.portainer.yml` (add credentials if the repo is private).
-2. Under **Environment variables** set `DATABASE_URL` and `JWT_SECRET` (≥ 32 chars,
-   `openssl rand -hex 32`). Optional: `API_PORT`, `MODEL_PATH`, `CONFIDENCE_THRESHOLD`, …
-3. Enable **GitOps updates → Polling**, interval `3m`. Turn on **Re-pull image** only if you later
-   move to a registry image; for this build-from-source stack it is not needed.
-4. Deploy. On each new commit Portainer detects the change, redeploys, and the image is rebuilt.
+`compose.portainer.yml` runs that image. Your database is external, so no Postgres service.
+
+1. Portainer → Stacks → Add stack → **Repository**: repo URL, branch `main`, compose path
+   `compose.portainer.yml`.
+2. **Environment variables**: `IMAGE` (`ghcr.io/<owner>/<repo>:latest`), `DATABASE_URL`,
+   `JWT_SECRET` (≥ 32 chars, `openssl rand -hex 32`). Optional: `API_PORT`, `MODEL_PATH`,
+   `CONFIDENCE_THRESHOLD`, …
+3. If the GHCR package is private, add a registry in Portainer with a `read:packages` token.
+4. **GitOps updates → Polling**, interval `3m`, with **Re-pull image** on.
+
+Caveat: Portainer's polling reacts to changes in the *git repository*. A code-only commit
+does not change `compose.portainer.yml`, so confirm on the first real push that the container is
+actually recreated with the new image. If it is not, pin the tag instead: set `IMAGE` to
+`...:<short-sha>` (this also gives you rollback), or add Watchtower for the one container.
 
 The database user needs `CREATE` on the schema because migrations run at startup.
 Health: `GET /healthz`; the container healthcheck runs `api healthcheck`.
