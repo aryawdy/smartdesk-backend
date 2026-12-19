@@ -76,7 +76,7 @@ Allowed transitions and roles are in `internal/ticket/statemachine.go`.
 - every push and PR: `gofmt` check, `go vet`, and all tests, including the integration test against
   a throwaway Postgres service container (never your homelab database);
 - push to `main` only, after tests pass: builds the `Dockerfile` (golang:1.26-bookworm →
-  debian:bookworm-slim, non-root) and pushes `ghcr.io/<owner>/<repo>` tagged `latest` and the short
+  alpine:3.23, non-root; same tags as your Portainer images) and pushes `ghcr.io/<owner>/<repo>` tagged `latest` and the short
   commit SHA. It uses the built-in `GITHUB_TOKEN`; no secrets to create.
 
 `compose.portainer.yml` runs that image. Your database is external, so no Postgres service.
