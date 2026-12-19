@@ -5,9 +5,9 @@
 # image and recreates the container.
 #
 # Set under "Environment variables" in Portainer (never commit them):
-#   IMAGE         e.g. ghcr.io/youruser/smartdesk-backend:latest
-#                 (pin a ":<short-sha>" tag to roll back)
-#   DATABASE_URL, JWT_SECRET
+#   DATABASE_URL, JWT_SECRET            (required)
+#   IMAGE                               (optional; defaults to the line below.
+#                                        Pin ":<short-sha>" to roll back)
 # The database is external (your own Postgres), so no db service here.
 # If the GHCR package is private, add a registry in Portainer
 # (Registries -> Custom/GitHub) with a read:packages token.
@@ -15,7 +15,7 @@ name: smartdesk
 
 services:
   api:
-    image: ${IMAGE:?set IMAGE (ghcr.io/<owner>/<repo>:latest) in Portainer}
+    image: ${IMAGE:-ghcr.io/aryawdy/smartdesk-backend:latest}
     pull_policy: always
     container_name: smartdesk-api
     restart: unless-stopped
